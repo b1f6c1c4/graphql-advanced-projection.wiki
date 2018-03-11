@@ -33,7 +33,8 @@ Example:
 
 It MAY contain the following keys:
 - `prefix: Path` - every other `Path` in the partial config object is regarded as `(p) => prefix + p`. If you expect a path separator, add **manually** in `prefix`.
-- `typeProj: Path` - always project a Path when the type is inquired. This SHOULD be used to retrieve the type information.
+  - If it starts with `'.'`, then it's a relative prefix.
+- `typeProj: Path | [Path]` - always project Path(s) when the type is inquired. This SHOULD be used to retrieve the type information.
 - `proj: Object` - project Path(s) based on what the client asks for.
   - Each key MUST match a GraphQL field of the type.
   - The corresponded value MUST be a [Projection config](projection-config).
